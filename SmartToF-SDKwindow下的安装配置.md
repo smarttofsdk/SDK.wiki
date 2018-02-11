@@ -11,17 +11,19 @@
   pacman -S msys/gcc
 ~~~
 2. 分别安装不同版本的对应包
-- 若打开使用mingw32.exe，则分别运行
+- 若使用mingw32.exe，则分别运行
 ~~~C
   pacman -S mingw32/mingw-w64-i686-gcc
   pacman -S mingw32/mingw-w64-i686-gdb
   pacman -S mingw32/mingw-w64-i686-make
+  pacman -S mingw32/mingw-w64-i686-cmake
 ~~~
-- 若打开使用mingw64.exe，则分别运行
+- 若使用mingw64.exe，则分别运行
 ~~~C
   pacman -S mingw64/mingw-w64-x86_64-gcc
   pacman -S mingw64/mingw-w64-x86_64-gdb
   pacman -S mingw64/mingw-w64-x86_64-make
+  pacman -S mingw64/mingw-w64-x86_64-cmake
 ~~~
 3. 安装USB驱动
 双击运行[SDK/windows/drivers/usb_driver/](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers/usb_driver)下的install_driver.bat批处理文件，进行3D摄像模组的usb驱动安装。
