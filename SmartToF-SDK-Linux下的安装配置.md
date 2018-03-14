@@ -8,7 +8,7 @@
 ~~~
 ubuntu自带libusb驱动，无需额外安装usb驱动
 
-2. 测试运行 在[SDK/linux/dmcam/sample/c/](https://github.com/smarttofsdk/SDK/tree/master/linux/dmcam/samples/c)文件夹下的CMakeList.txt所在目录建立文件夹build， 打开终端编译相应工程。
+2. 测试运行 在[SDK/linux/sample/c](https://github.com/smarttofsdk/SDK/tree/master/linux/samples/c)文件夹下的CMakeList.txt所在目录建立文件夹build， 打开终端编译相应工程。
 ~~~C
   1$ cd build
   2$ cmake .. -G "Unix Makefiles"
