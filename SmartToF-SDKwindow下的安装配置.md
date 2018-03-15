@@ -28,9 +28,9 @@
 3. 安装USB驱动
 双击运行[SDK/Windows/drivers](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers)下的install_driver.bat批处理文件，进行3D摄像模组的usb驱动安装。
 4. 测试运行
-在[SDK/windows/samples/c](https://github.com/smarttofsdk/SDK/tree/master/windows/samples/c)文件夹下的CMakeList.txt 所在目录建立文件夹build，或者直接进入已有的文件夹build_vs,打开msys2编译相应工程。
+在[SDK/windows/samples/c](https://github.com/smarttofsdk/SDK/tree/master/windows/samples/c)文件夹下的CMakeList.txt 所在目录建立文件夹build,打开msys2编译相应工程。
 ~~~C
-  1$ cd build    //或者cd build_vs
+  1$ cd build    
   2$ cmake .. -G "Visual Studio 12 2013"   //根据安装的VS版本选择生成工程 这里是生成的vs2013
   3$ 生成工程成功后进入打开dmcam_c_samples.sln,利用vs编译生成可执行文件。
 ~~~
