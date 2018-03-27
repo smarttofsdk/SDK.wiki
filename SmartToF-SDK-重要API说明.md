@@ -180,7 +180,7 @@
 4.3 dmcam_frame_get_pcl
 
 | 头文件     | #include "dmcam.h"                                           |
-| :--------- | :----------------------------------------------------------- |
+| :--------- | :------- |
 | 函数原型   | int dmcam_frame_get_pcl(dmcam_dev_t *dev, float *pcl, int pcl_len,const float *dist, int dist_len, int img_w, int img_h, const dmcam_camera_para_t *p_cam_param) |
 | 功能描述   | 从获得的深度数据转换成点云数据                               |
 | 函数参数1  | dev[in]:dmcam 设备                                           |
@@ -196,7 +196,7 @@
 4.4 dmcam_frame_get_pcl_xyzd
 
 | 头文件     | #include "dmcam.h"                                           |
-| :--------- | :----------------------------------------------------------- |
+| :--------- | :------------------ |
 | 函数原型   | int dmcam_frame_get_pcl_xyzd(dmcam_dev_t *dev, float *pcl, int pcl_len,const float *dist, int dist_len, int img_w, int img_h,bool pseudo_color, const dmcam_camera_para_t *p_cam_param) |
 | 功能描述   | 从获得的深度数据转换成点云数据                               |
 | 函数参数1  | dev[in]:dmcam 设备                                           |
