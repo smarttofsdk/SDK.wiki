@@ -5,3 +5,4 @@ Welcome to the SDK wiki!
 4. [SmartToF SDK configuration in Linux_EN](https://github.com/smarttofsdk/SDK/wiki/SmartToF-SDK-configuration-in-Linux_EN)
 5. [SmartToF SDK 重要API接口说明](https://github.com/smarttofsdk/SDK/wiki/SmartToF-SDK-%E9%87%8D%E8%A6%81API%E8%AF%B4%E6%98%8E)
 6. [SmartToF SDK 样例概述](https://github.com/smarttofsdk/SDK/wiki/SmartToF-SDK-%E6%A0%B7%E4%BE%8B%E6%A6%82%E8%BF%B0)
+7. [SmartToF SDK C样例说明](https://github.com/smarttofsdk/SDK/wiki/SmartToF-SDK-C%E6%A0%B7%E4%BE%8B%E8%AF%B4%E6%98%8E)
