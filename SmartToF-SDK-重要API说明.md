@@ -156,7 +156,7 @@
 | 函数原型   | dmcam_frame_get_distance(dmcam_dev_t *dev, float *dst, int dst_len,uint8_t *src, int src_len, const dmcam_frame_info_t *finfo) |
 | 功能描述   | 从帧获得的原始数据转换成距离数据                             |
 | 函数参数1  | dev[in]:dmcam 设备                                           |
-| 参数2      | dst[out]:距离数据，单位 m                                    |
+| 参数2      | dst[out]:距离数据，单位 m，如果过曝光则是65.5，曝光不足65.3，大于65.3的值都为无效值 |
 | 参数3      | dst_len[in]：距离长度数据                                    |
 | 参数4      | src[in]:原始数据                                             |
 | 参数5      | src_len[in]:原始数据长度，字节                               |
@@ -170,7 +170,7 @@
 | 函数原型   | int dmcam_frame_get_gray(dmcam_dev_t *dev, float *dst, int dst_len,uint8_t *src, int src_len, const dmcam_frame_info_t *finfo) |
 | 功能描述   | 从帧获得的原始数据转换成灰度数据                             |
 | 函数参数1  | dev[in]:dmcam 设备                                           |
-| 参数2      | dst[out]:灰度数据，单位 m                                    |
+| 参数2      | dst[out]:灰度数据 范围是0-65500                              |
 | 参数3      | dst_len[in]：灰度数据长度                                    |
 | 参数4      | src[in]:原始数据                                             |
 | 参数5      | src_len[in]:原始数据长度，字节                               |
@@ -180,11 +180,11 @@
 4.3 dmcam_frame_get_pcl
 
 | 头文件     | #include "dmcam.h"                                           |
-| :--------- | :------- |
+| :--------- | :----------------------------------------------------------- |
 | 函数原型   | int dmcam_frame_get_pcl(dmcam_dev_t *dev, float *pcl, int pcl_len,const float *dist, int dist_len, int img_w, int img_h, const dmcam_camera_para_t *p_cam_param) |
 | 功能描述   | 从获得的深度数据转换成点云数据                               |
 | 函数参数1  | dev[in]:dmcam 设备                                           |
-| 参数2      | pcl[out]:点云数据缓存，每3个元素构成一个点a(x,y,z)           |
+| 参数2      | pcl[out]:点云数据缓存, pcl[3i+0],pcl[3i+1],pcl[3i+2]分别作为第i个点在空间X轴Y轴Z轴的坐标 |
 | 参数3      | pcl_len[in]：点云数据长度                                    |
 | 参数4      | dist[in]:深度数据缓存，单位是 m(float)                       |
 | 参数5      | dist_len[in]:深度数据长度                                    |
@@ -196,17 +196,17 @@
 4.4 dmcam_frame_get_pcl_xyzd
 
 | 头文件     | #include "dmcam.h"                                           |
-| :--------- | :------------------ |
+| :--------- | :----------------------------------------------------------- |
 | 函数原型   | int dmcam_frame_get_pcl_xyzd(dmcam_dev_t *dev, float *pcl, int pcl_len,const float *dist, int dist_len, int img_w, int img_h,bool pseudo_color, const dmcam_camera_para_t *p_cam_param) |
 | 功能描述   | 从获得的深度数据转换成点云数据                               |
 | 函数参数1  | dev[in]:dmcam 设备                                           |
-| 参数2      | pcl[out]:点云数据缓存，每4个元素构成一个点a(x,y,z,d),(x,y,z)是坐标，d是深度或者伪彩色 |
+| 参数2      | pcl[out]:点云数据缓存，pcl[4i+0],pcl[4i+1],pcl[4i+2]分别作为第i个点在空间X轴Y轴Z轴的坐标,pcl[4i+3]是深度或者伪彩色 |
 | 参数3      | pcl_len[in]：点云数据长度                                    |
 | 参数4      | dist[in]:深度数据缓存，单位是 m(float)                       |
 | 参数5      | dist_len[in]:深度数据长度                                    |
 | 参数6      | img_w[in]:深度数据图的宽                                     |
 | 参数7      | img_h[in]:深度数据图的高                                     |
-| 参数8      | pseudo_color[in]:true则为伪rgb彩色数据，false则为深度数据，长度为m |
+| 参数8      | pseudo_color[in]:true则为伪rgb彩色数据，false则为深度数据，单位m |
 | 参数8      | p_cam_param[in]:相机参数，如果为空,则使用内部参数            |
 | 函数返回值 | 返回点云数据数                                               |
 
@@ -217,10 +217,43 @@
 | 函数原型   | int dmcam_filter_enable(dmcam_dev_t *dev,  dmcam_filter_id_e fid, dmcam_filter_args_u *args, uint32_t arg_len) |
 | 功能描述   | 使能对原始数据进行滤波控制                                   |
 | 函数参数1  | dev[in]:dmcam 设备                                           |
-| 参数2      | fid:滤波类型 参见dmcam.h中的dmcam_filter_id_e                |
-| 参数3      | args[in]：滤波控制参数 参见dmcam_filter_args_u               |
+| 参数2      | fid:滤波类型 dmcam_filter_id_e的具体说明见如下               |
+| 参数3      | args[in]：滤波控制参数 dmcam_filter_args_u具体说明如下       |
 | 参数4      | args_len:参数长度                                            |
 | 函数返回值 | 返回负值错误                                                 |
+
+```c
+typedef enum {
+    DMCAM_FILTER_ID_LEN_CALIB,  /**>lens calibration*/
+    DMCAM_FILTER_ID_PIXEL_CALIB, /**>pixel calibration*/
+    DMCAM_FILETER_ID_KALMAN,    /**>Kalman filter for distance data*/
+    DMCAM_FILETER_ID_GAUSS,     /**>Gauss filter for distance data*/
+    DMCAM_FILTER_ID_AMP, /**>Amplitude filter control*/
+    DMCAM_FILTER_ID_AUTO_INTG, /**>auto integration filter enable : use sat_ratio to adjust */
+    DMCAM_FILTER_ID_SYNC_DELAY,//Delay module capture start in random ms,capture sync use
+    DMCAM_FILTER_ID_TEMP_MONITOR,//Monitor Module temperature
+    DMCAM_FILTER_ID_HDR,
+    DMCAM_FILTER_CNT,
+}dmcam_filter_id_e;
+
+typedef union {
+    uint8_t case_idx; /**>User Scenario index */
+    uint32_t lens_id; /**>length index*/
+    uint32_t min_amp; /**>Min amplitude threshold*/ 
+    uint16_t sat_ratio; /**>saturation ratio threshold*/
+    uint16_t sync_delay;/**>capture sync delay*/
+    uint8_t random_delay_en;/**>0:enable/>=1:disable random delay value*/
+    int16_t temp_threshold;/**>Temperature threshold for temperature monitor*/
+}dmcam_filter_args_u
+```
+
+例如设置幅值滤波
+
+```c
+dmcam_filter_args_u witem;
+witem.min_amp = AMP_MIN;//AMP_MIN的范围为0-100
+dmcam_filter_enable(dev,DMCAM_FILTER_ID_AMP,&witem,sizeof(dmcam_filter_args_u));
+```
 
 4.6 dmcam_filter_disable
 
@@ -229,5 +262,11 @@
 | 函数原型   | int dmcam_filter_disable(dmcam_dev_t *dev, dmcam_filter_id_e fid) |
 | 功能描述   | 失能对原始数据进行滤波控制                                   |
 | 函数参数1  | dev[in]:dmcam 设备                                           |
-| 参数2      | fid:滤波类型 参见dmcam.h中的dmcam_filter_id_e                |
+| 参数2      | fid:滤波类型 同使能滤波控制中的dmcam_filter_id_e             |
 | 函数返回值 | 返回负值错误                                                 |
+
+例如关闭幅值滤波
+
+```c
+dmcam_filter_disable(dev,DMCAM_FILTER_ID_AMP);
+```
