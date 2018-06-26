@@ -270,3 +270,52 @@ dmcam_filter_enable(dev,DMCAM_FILTER_ID_AMP,&witem,sizeof(dmcam_filter_args_u));
 ```c
 dmcam_filter_disable(dev,DMCAM_FILTER_ID_AMP);
 ```
+
+## 附录1参数详细说明
+参数的枚举类型如下定义,下面将分别说明
+~~~C
+typedef enum {
+    PARAM_DEV_MODE = 0,
+    PARAM_MOD_FREQ,
+    
+    PARAM_INFO_VENDOR,
+    PARAM_INFO_PRODUCT,
+    PARAM_INFO_CAPABILITY,
+    PARAM_INFO_SERIAL,
+    PARAM_INFO_VERSION,  //HW&SW info
+    PARAM_INFO_SENSOR, //part version, chip id, wafer id
+
+    PARAM_INFO_CALIB, //get calibration info
+    PARAM_ROI, //ROI set/get
+    PARAM_FRAME_FORMAT, //frame information,eg.dcs1for gray,4 dcs for distance
+    PARAM_ILLUM_POWER, //illumination power set/get
+    PARAM_FRAME_RATE, //frame rate set/get
+    PARAM_INTG_TIME, //integration time set/get
+    PARAM_PHASE_CORR, //phase offset correction
+                      //PARAM_SWITCH_MODE, /*>swith mode use[gray,3d]*/
+    PARAM_TEMP,        //<Get camera temperature--------------
+    PARAM_HDR_INTG_TIME, //<Setting HDR integration time param
+    PARAM_SYNC_DELAY,//<delay ms for sync use
+    PARAM_ENUM_COUNT,
+}dmcam_dev_param_e;
+~~~
+
+|参数名|取值范围|说明|
+|:---|:---|:---|
+|PARAM_DEV_MODE|不用设置|用户无需设置此参数|
+|PARAM_MOD_FREQ|12M、24M、36M 单位Hz|频率要对应校准数据，暂时只支持12M Hz|
+|PARAM_INFO_VENDOR|不用设置|默认Digtal Miracle|
+|PARAM_INFO_PRODUCT|不用设置|模组名称，如TM-E2-1.0|
+|PARAM_INFO_CAPABLITY|不用设置||
+|PARAM_INFO_SERIAL|不用设置|3个uint32_t类型数字|
+|PARAM_INFO_VERSION|不用设置|包括软件和硬件版本信息|
+|PARAM_INFO_CALIB|不用设置|包含校准相关信息|
+|PARAM_ROI|320*240 80*160 160*80||
+|PARAM_FRAME_FORMART|暂不支持设置||
+|PARAM_ILLUM_POWER|暂不用设置|根据具体模组型号决定是否可以设置|
+|PARAM_FRAME_RATE|1-36|通常取值5、10、20、30|
+|PARAM_INTG_TIME|0us-1500us|如果超过最大范围，对模组可能造成损坏|
+|PARAM_PHASE_CORR|暂不支持设置||
+|PARAM_TEMP|只读|分别读取传感器上下面左右部分温度和灯板的温度|
+|PARAM_HDR_INTG_TIME|0-1500|取值同PARAM_INTG_TIME|
+|PARAM_SYNC_DELAY|0ms-6ms||
