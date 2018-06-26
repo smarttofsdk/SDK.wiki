@@ -310,7 +310,7 @@ typedef enum {
 |PARAM_INFO_SERIAL|不用设置|3个uint32_t类型数字|
 |PARAM_INFO_VERSION|不用设置|包括软件和硬件版本信息|
 |PARAM_INFO_CALIB|不用设置|包含校准相关信息|
-|PARAM_ROI|320*240 80*160 160*80||
+|PARAM_ROI|320^240 80^160 160^80||
 |PARAM_FRAME_FORMART|暂不支持设置||
 |PARAM_ILLUM_POWER|暂不用设置|根据具体模组型号决定是否可以设置|
 |PARAM_FRAME_RATE|1-36|通常取值5、10、20、30|
