@@ -27,7 +27,7 @@
 ~~~
 3. 安装USB驱动
 双击运行[SDK/Windows/drivers](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers)下的install_driver.bat批处理文件，进行3D摄像模组的usb驱动安装。
-注意：USB驱动所在目录不要包含中文路径，否则驱动安装会不成功。
+* **注意**：USB驱动所在目录不要包含中文路径，否则驱动安装会不成功。
 4. 测试运行
 在[SDK/windows/samples/c](https://github.com/smarttofsdk/SDK/tree/master/windows/samples/c)文件夹下的CMakeList.txt 所在目录建立文件夹build,打开msys2编译相应工程。
 ~~~C
