@@ -17,7 +17,6 @@ if the command line tool show the right version you just installed,go to the nex
   In the directory containing CMakeList.txt in [SDK/windows/dmcam/samples/c](https://github.com/smarttofsdk/SDK/tree/master/windows/dmcam/samples/c), make a new directory "build". Open command line tool to compile projects.
 ~~~C
   1$ cd build
-  2$ cmake .. -G "MSYS Makefiles"   //You can try again if you fail for the first time
-  3$ make -j  //or mingw32-make
+  2$ cmake .. -G "Visual Studio 12 2013"   //depend the vs version you owned
+  3$ after generate the vs project,open the project and then generate the executable file.
 ~~~
- There will be .exe files of the name beginning with corresponding sample generated in the "build" directory.
