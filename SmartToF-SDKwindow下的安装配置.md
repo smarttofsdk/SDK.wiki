@@ -4,11 +4,7 @@
 - 装有windows的PC,支持windows7、10,32和64位
 - 下载Smarttof SDK,([网址链接](https://github.com/smarttofsdk/SDK/releases))
 - 安装模组USB驱动，双击运行[SDK/Windows/drivers](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers)下的install_driver.bat批处理文件，进行模组设备的USB驱动安装。
-* **注意**：USB驱动所在目录不要包含中文路径，否则驱动安装会不成功。
-
-- 下载安装以下程序：
-  - cmake:根据自己系统下载对应安装包，[官网链接](https://cmake.org/download/)。
-  - python:版本是python3.4 32位
+ **注意：USB驱动所在目录不要包含中文路径，否则驱动安装会不成功。**
 
 ## 2.模组工具使用
 SDK中包含SmartTOFViewer图像显示工具和dmcam-cli命令行工具，使用Smarttofviewer可以作为初步评估模组图像使用，并且包括点云显示，双击.exe文件可以运行。dmcam-cli命令行工具可以进行模组信息打印、采集数据、升级等，具体可以参考[SmartTof_Cli说明文档.pdf](https://github.com/smarttofsdk/SDK/blob/master/doc/SmartTof_Cli%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3.pdf)
