@@ -3,7 +3,7 @@
 ## 1.使用前准备
 - 装有windows的PC,支持windows7、10,32和64位
 - 下载Smarttof SDK,([网址链接](https://github.com/smarttofsdk/SDK/releases))
-- 安装模组USB驱动，双击运行[SDK/Windows/drivers](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers)下的install_driver.bat批处理文件，进行模组设备的USB驱动安装。
+- 安装模组USB驱动，双击运行[SDK/Windows/drivers](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers)下的smarttof_usb_install.exe进行模组设备的USB驱动安装。
  **注意：USB驱动所在目录不要包含中文路径，否则驱动安装会不成功。**
 
 ## 2.模组工具使用
