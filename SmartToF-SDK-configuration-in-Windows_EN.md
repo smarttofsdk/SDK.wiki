@@ -10,6 +10,7 @@
   cmake --version
 ~~~
 if the command line tool show the right version you just installed,go to the next step,otherwise you should add the cmake into system environment variable.
+
 2. Install USB driver
   Double click to run install_driver.bat in [SDK/windows/drivers/usb_driver/](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers/usb_driver) to install USB driver for 3D camera module.
 * **NOTE**: the USB driver file path cannot include chinese path,otherwise the installation would failed.
