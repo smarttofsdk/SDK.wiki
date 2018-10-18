@@ -1,23 +1,12 @@
 # SmartToF SDK installation and configuration in Windows
-## 1. Preparation
-- Support Windows 7,10 of 32/64 bits
-- Download and install the following prerequisites：
-  - cmake:Download the right version that fits for your system (See [Web Link](https://cmake.org/))
-  - python: python3.4 32-bit
-## 2. Specific steps
-1. Open the command line tool and enter the following commands
-~~~C
-  cmake --version
-~~~
-if the command line tool show the right version you just installed,go to the next step,otherwise you should add the cmake into system environment variable.
+## Verified OS
+- Windows 7,10 of 32/64 bits
 
-2. Install USB driver
+## Installation
+You only need to install USB driver under windows.
+1. Install USB driver
   Double click to run install_driver.bat in [SDK/windows/drivers/usb_driver/](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers/usb_driver) to install USB driver for 3D camera module.
-* **NOTE**: the USB driver file path cannot include chinese path,otherwise the installation would failed.
-3. Test running
-  In the directory containing CMakeList.txt in [SDK/windows/dmcam/samples/c](https://github.com/smarttofsdk/SDK/tree/master/windows/dmcam/samples/c), make a new directory "build". Open command line tool to compile projects.
-~~~C
-  1$ cd build
-  2$ cmake .. -G "Visual Studio 12 2013"   //depend the vs version you owned
-  3$ after generate the vs project,open the project and then generate the executable file.
-~~~
+* **NOTE**: the USB driver file path cannot include chinese path, otherwise the installation would failed.
+
+2. Verify the driver
+  You can find SmartToF-Ex usb device under the Windows Device Manager, and you can run SmartToFCli or SmartTofViewer under tools directory of the SDK.
