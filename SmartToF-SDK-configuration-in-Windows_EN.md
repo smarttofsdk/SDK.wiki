@@ -6,7 +6,7 @@
 You only need to install USB driver under windows.
 1. Install USB driver
 
-  Double click to run install_driver.bat in [SDK/windows/drivers/usb_driver/](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers/usb_driver) to install USB driver for 3D camera module.
+  Run _smarttof_usb_install.exe_ in [SDK/windows/drivers/](https://github.com/smarttofsdk/SDK/tree/master/windows/drivers) to install USB driver for SmartToF cameras.
 * **NOTE**: the USB driver file path cannot include chinese path, otherwise the installation would failed.
 
 2. Verify the driver
