@@ -1,5 +1,5 @@
 # SmartToF SDK windows下的安装配置
-**注意 目前API不是线程安全的，建议在同一个线程中使用API**
+
 ## 1.使用前准备
 - 装有windows的PC,支持windows7、10,32和64位
 - 下载Smarttof SDK,([网址链接](https://github.com/smarttofsdk/SDK/releases))
